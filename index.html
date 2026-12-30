@@ -1,124 +1,485 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bead for Windows</title>
-<meta name="description" content="A quiet panel on the edge of your Windows screen, with an Ethiopian calendar, media controls, timer and clipboard.">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light;--bg:#fff;--ink:#1d1d1f;--soft:#6e6e73;--fill:#f5f5f7}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font:17px/1.6 -apple-system,Manrope,'Noto Sans Ethiopic',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1040px;margin:auto;padding:0 24px}a{color:inherit;text-decoration:none}
-nav{display:flex;justify-content:space-between;align-items:center;height:64px;font-size:14px}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:18px}.brand i{width:6px;height:20px;border-radius:4px;background:#0071e3}
-header{text-align:center;padding:88px 0 56px}
-h1{font-size:clamp(46px,9vw,104px);line-height:1.02;letter-spacing:-.05em}
-h1 span{display:inline-block;animation:drop .9s cubic-bezier(.2,1.6,.4,1) both;background:linear-gradient(90deg,#0071e3,#a64bf4,#ff5e62);-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes drop{from{opacity:0;transform:translateY(-60px) rotate(-4deg)}}
-.lead{color:var(--soft);font-size:21px;max-width:36ch;margin:22px auto 32px}
-.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:26px}
-.btn{background:#0071e3;color:#fff;padding:13px 28px;border-radius:99px;transition:transform .3s cubic-bezier(.2,2,.4,1)}.btn:hover{transform:scale(1.08)}.link{color:#0066cc}
-.stage{display:grid;place-items:center;min-height:560px;border-radius:36px;background:linear-gradient(135deg,#cfe4ff,#ecdcff 50%,#ffe1d6)}
-.panel{width:min(380px,calc(100% - 40px));padding:36px;border-radius:34px;background:#ffffffa6;border:1px solid #fff;box-shadow:0 40px 80px #3a2a7033;backdrop-filter:blur(30px);animation:float 5s ease-in-out infinite alternate}
-@keyframes float{to{transform:translateY(-18px) rotate(1deg)}}
-.panel small,.row{color:var(--soft)}.date{font-size:150px;font-weight:700;line-height:1.1;letter-spacing:-.06em}.month{font-size:28px;font-weight:700}
-.panel hr{border:0;border-top:1px solid #0000001a;margin:24px 0 18px}.row{display:flex;justify-content:space-between}.row b{color:var(--ink)}
-.story{height:300vh;margin-top:80px}
-.pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-.pin h2{min-height:2.4em;max-width:14ch}
-.device{position:relative;width:100%;height:320px;border-radius:30px;background:#111114;overflow:hidden}
-.notch{position:absolute;right:0;top:50%;translate:0 -50%;width:14px;height:110px;border-radius:14px 0 0 14px;background:var(--c,#34c759);box-shadow:0 0 40px var(--c,#34c759);transition:.6s cubic-bezier(.2,1.8,.4,1)}
-.notch.pop{width:34px;height:170px}
-.word{position:absolute;right:58px;top:50%;translate:0 -50%;color:#fff;font-size:clamp(20px,4vw,38px);font-weight:700}
-.pop-in{animation:slide .5s cubic-bezier(.2,1.6,.4,1)}@keyframes slide{from{opacity:0;transform:translateX(60px)}}
-section{padding:96px 0 0}h2{font-size:clamp(32px,5vw,56px);letter-spacing:-.035em;line-height:1.1;margin-bottom:40px;text-align:center}
-dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}dl div{background:var(--fill);border-radius:28px;padding:40px;transition:transform .4s cubic-bezier(.2,2,.4,1)}dl div:hover{transform:scale(1.03)}dl div:first-child{grid-column:1/-1;text-align:center}
-dt{font-size:26px;font-weight:700;margin-bottom:8px}dd{color:var(--soft)}
-ol{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;list-style:none;counter-reset:s}li{counter-increment:s;color:var(--soft)}li::before{content:counter(s);display:block;color:var(--ink);font-size:48px;font-weight:700}
-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:96px;padding:28px 0;border-top:1px solid #0000001a;color:var(--soft);font-size:13px}
-.reveal{opacity:0;transform:translateY(50px);transition:.8s cubic-bezier(.2,.9,.3,1)}.reveal.seen{opacity:1;transform:none}
-@media(max-width:720px){dl,ol{grid-template-columns:1fr}.word{font-size:18px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<nav><a class="brand" href="#"><i></i>Bead</a><a href="https://github.com/YOUR_USERNAME/bead">GitHub</a></nav>
-<header>
-  <h1>Small notch.<br><span>Big day.</span></h1>
-  <p class="lead">Bead is a small panel for Windows with the Ethiopian calendar, media controls, a timer and your clipboard. It stays out of the way until you need it.</p>
-  <div class="actions">
-    <a class="btn" href="https://github.com/YOUR_USERNAME/bead/releases/latest/download/Bead.exe">Download for Windows</a>
-    <a class="link" href="#features">See what it does</a>
-  </div>
-</header>
-<main>
-  <div class="stage">
-    <div class="panel">
-      <small id="day"></small>
-      <div class="date" id="num"></div>
-      <div class="month" id="month"></div>
-      <hr>
-      <div class="row"><span>Ethiopian time</span><b id="time"></b></div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bead for Windows</title>
+    <meta
+      name="description"
+      content="A quiet panel on the edge of your Windows screen, with an Ethiopian calendar, media controls, timer and clipboard."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Noto+Sans+Ethiopic:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff;
+        --ink: #1d1d1f;
+        --soft: #6e6e73;
+        --fill: #f5f5f7;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font:
+          17px/1.6 -apple-system,
+          Manrope,
+          "Noto Sans Ethiopic",
+          system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: auto;
+        padding: 0 24px;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 64px;
+        font-size: 14px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      .brand i {
+        width: 6px;
+        height: 20px;
+        border-radius: 4px;
+        background: #0071e3;
+      }
+      header {
+        text-align: center;
+        padding: 88px 0 56px;
+      }
+      h1 {
+        font-size: clamp(46px, 9vw, 104px);
+        line-height: 1.02;
+        letter-spacing: -0.05em;
+      }
+      h1 span {
+        display: inline-block;
+        animation: drop 0.9s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+        background: linear-gradient(90deg, #0071e3, #a64bf4, #ff5e62);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      @keyframes drop {
+        from {
+          opacity: 0;
+          transform: translateY(-60px) rotate(-4deg);
+        }
+      }
+      .lead {
+        color: var(--soft);
+        font-size: 21px;
+        max-width: 36ch;
+        margin: 22px auto 32px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 26px;
+      }
+      .btn {
+        background: #0071e3;
+        color: #fff;
+        padding: 13px 28px;
+        border-radius: 99px;
+        transition: transform 0.3s cubic-bezier(0.2, 2, 0.4, 1);
+      }
+      .btn:hover {
+        transform: scale(1.08);
+      }
+      .link {
+        color: #0066cc;
+      }
+      .stage {
+        display: grid;
+        place-items: center;
+        min-height: 560px;
+        border-radius: 36px;
+        background: linear-gradient(135deg, #cfe4ff, #ecdcff 50%, #ffe1d6);
+      }
+      .panel {
+        width: min(380px, calc(100% - 40px));
+        padding: 36px;
+        border-radius: 34px;
+        background: #ffffffa6;
+        border: 1px solid #fff;
+        box-shadow: 0 40px 80px #3a2a7033;
+        backdrop-filter: blur(30px);
+        animation: float 5s ease-in-out infinite alternate;
+      }
+      @keyframes float {
+        to {
+          transform: translateY(-18px) rotate(1deg);
+        }
+      }
+      .panel small,
+      .row {
+        color: var(--soft);
+      }
+      .date {
+        font-size: 150px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.06em;
+      }
+      .month {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .panel hr {
+        border: 0;
+        border-top: 1px solid #0000001a;
+        margin: 24px 0 18px;
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+      }
+      .row b {
+        color: var(--ink);
+      }
+      .story {
+        height: 300vh;
+        margin-top: 80px;
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .pin h2 {
+        min-height: 2.4em;
+        max-width: 14ch;
+      }
+      .device {
+        position: relative;
+        width: 100%;
+        height: 320px;
+        border-radius: 30px;
+        background: #111114;
+        overflow: hidden;
+      }
+      .notch {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        translate: 0 -50%;
+        width: 14px;
+        height: 110px;
+        border-radius: 14px 0 0 14px;
+        background: var(--c, #34c759);
+        box-shadow: 0 0 40px var(--c, #34c759);
+        transition: 0.6s cubic-bezier(0.2, 1.8, 0.4, 1);
+      }
+      .notch.pop {
+        width: 34px;
+        height: 170px;
+      }
+      .word {
+        position: absolute;
+        right: 58px;
+        top: 50%;
+        translate: 0 -50%;
+        color: #fff;
+        font-size: clamp(20px, 4vw, 38px);
+        font-weight: 700;
+      }
+      .pop-in {
+        animation: slide 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      @keyframes slide {
+        from {
+          opacity: 0;
+          transform: translateX(60px);
+        }
+      }
+      section {
+        padding: 96px 0 0;
+      }
+      h2 {
+        font-size: clamp(32px, 5vw, 56px);
+        letter-spacing: -0.035em;
+        line-height: 1.1;
+        margin-bottom: 40px;
+        text-align: center;
+      }
+      dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      dl div {
+        background: var(--fill);
+        border-radius: 28px;
+        padding: 40px;
+        transition: transform 0.4s cubic-bezier(0.2, 2, 0.4, 1);
+      }
+      dl div:hover {
+        transform: scale(1.03);
+      }
+      dl div:first-child {
+        grid-column: 1/-1;
+        text-align: center;
+      }
+      dt {
+        font-size: 26px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      dd {
+        color: var(--soft);
+      }
+      ol {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        list-style: none;
+        counter-reset: s;
+      }
+      li {
+        counter-increment: s;
+        color: var(--soft);
+      }
+      li::before {
+        content: counter(s);
+        display: block;
+        color: var(--ink);
+        font-size: 48px;
+        font-weight: 700;
+      }
+      footer {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 96px;
+        padding: 28px 0;
+        border-top: 1px solid #0000001a;
+        color: var(--soft);
+        font-size: 13px;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(50px);
+        transition: 0.8s cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+      .reveal.seen {
+        opacity: 1;
+        transform: none;
+      }
+      @media (max-width: 720px) {
+        dl,
+        ol {
+          grid-template-columns: 1fr;
+        }
+        .word {
+          font-size: 18px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#"><i></i>Bead</a
+        ><a href="https://github.com/amenadam/bead">GitHub</a>
+      </nav>
+      <header>
+        <h1>Small notch.<br /><span>Big day.</span></h1>
+        <p class="lead">
+          Bead is a small panel for Windows with the Ethiopian calendar, media
+          controls, a timer and your clipboard. It stays out of the way until
+          you need it.
+        </p>
+        <div class="actions">
+          <a
+            class="btn"
+            href="https://github.com/amenadam/bead/releases/latest/download/Bead.exe"
+            >Download for Windows</a
+          >
+          <a class="link" href="#features">See what it does</a>
+        </div>
+      </header>
+      <main>
+        <div class="stage">
+          <div class="panel">
+            <small id="day"></small>
+            <div class="date" id="num"></div>
+            <div class="month" id="month"></div>
+            <hr />
+            <div class="row"><span>Ethiopian time</span><b id="time"></b></div>
+          </div>
+        </div>
+        <div class="story" id="story">
+          <div class="pin">
+            <h2 id="title">It charges when you do.</h2>
+            <div class="device">
+              <div class="word" id="word">Power is flowing</div>
+              <div class="notch pop" id="notch"></div>
+            </div>
+          </div>
+        </div>
+        <section id="features">
+          <h2>A few things, done well.</h2>
+          <dl>
+            <div>
+              <dt>Ethiopian calendar</dt>
+              <dd>
+                Today’s date in Amharic, Ethiopian time and a countdown to the
+                next holiday.
+              </dd>
+            </div>
+            <div>
+              <dt>Media controls</dt>
+              <dd>
+                See what is playing, skip tracks and adjust the volume without
+                switching windows.
+              </dd>
+            </div>
+            <div>
+              <dt>Quiet alerts</dt>
+              <dd>
+                The edge tab animates when your charger connects, a timer ends
+                or a notification arrives.
+              </dd>
+            </div>
+            <div>
+              <dt>Timer and clipboard</dt>
+              <dd>
+                Start a timer in one click, and bring back any of your last
+                eight copied texts.
+              </dd>
+            </div>
+            <div>
+              <dt>Extensions</dt>
+              <dd>
+                Add tools from a zip file. Import only those from people you
+                trust.
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section>
+          <h2>Set up in a minute.</h2>
+          <ol>
+            <li>Download Bead.exe and put it in your Documents folder.</li>
+            <li>
+              Open it. Windows may warn you, because the app is not signed yet.
+            </li>
+            <li>Point at the right edge of your screen.</li>
+          </ol>
+        </section>
+      </main>
+      <footer>
+        <span>Bead. Made in Ethiopia.</span><span>For Windows 11</span>
+      </footer>
     </div>
-  </div>
-  <div class="story" id="story">
-    <div class="pin">
-      <h2 id="title">It charges when you do.</h2>
-      <div class="device"><div class="word" id="word">Power is flowing</div><div class="notch pop" id="notch"></div></div>
-    </div>
-  </div>
-  <section id="features">
-    <h2>A few things, done well.</h2>
-    <dl>
-      <div><dt>Ethiopian calendar</dt><dd>Today’s date in Amharic, Ethiopian time and a countdown to the next holiday.</dd></div>
-      <div><dt>Media controls</dt><dd>See what is playing, skip tracks and adjust the volume without switching windows.</dd></div>
-      <div><dt>Quiet alerts</dt><dd>The edge tab animates when your charger connects, a timer ends or a notification arrives.</dd></div>
-      <div><dt>Timer and clipboard</dt><dd>Start a timer in one click, and bring back any of your last eight copied texts.</dd></div>
-      <div><dt>Extensions</dt><dd>Add tools from a zip file. Import only those from people you trust.</dd></div>
-    </dl>
-  </section>
-  <section>
-    <h2>Set up in a minute.</h2>
-    <ol>
-      <li>Download Bead.exe and put it in your Documents folder.</li>
-      <li>Open it. Windows may warn you, because the app is not signed yet.</li>
-      <li>Point at the right edge of your screen.</li>
-    </ol>
-  </section>
-</main>
-<footer><span>Bead. Made in Ethiopia.</span><span>For Windows 11</span></footer>
-</div>
-<script>
-const months="መስከረም ጥቅምት ኅዳር ታኅሣሥ ጥር የካቲት መጋቢት ሚያዝያ ግንቦት ሰኔ ሐምሌ ነሐሴ ጳጉሜን".split(" ");
-const days="እሑድ ሰኞ ማክሰኞ ረቡዕ ሐሙስ ዓርብ ቅዳሜ".split(" ");
-function tick(){
-  const t=new Date();
-  const n=Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/864e5)+2440588-1724221;
-  const year=Math.floor((4*n+1463)/1461);
-  const doy=n-(365*(year-1)+Math.floor(year/4));
-  day.textContent=days[t.getDay()];
-  num.textContent=doy%30+1;
-  month.textContent=months[Math.floor(doy/30)]+" "+year;
-  time.textContent=((t.getHours()+17)%12+1)+":"+String(t.getMinutes()).padStart(2,"0")+" ሰዓት";
-}
-tick();setInterval(tick,1000);
-const scenes=[["It charges when you do.","Power is flowing","#34c759"],["It taps you on the shoulder.","Knock knock","#0a84ff"],["It knows when time is up.","Time\u2019s up","#ff453a"]];
-let current=0;
-addEventListener("scroll",()=>{
-  const box=story.getBoundingClientRect();
-  const i=Math.max(0,Math.min(2,Math.floor(-box.top/(box.height-innerHeight)*3)));
-  if(i===current)return;
-  current=i;
-  title.textContent=scenes[i][0];word.textContent=scenes[i][1];
-  notch.style.setProperty("--c",scenes[i][2]);
-  notch.classList.remove("pop");void notch.offsetWidth;notch.classList.add("pop");
-  word.classList.remove("pop-in");void word.offsetWidth;word.classList.add("pop-in");
-},{passive:true});
-const watcher=new IntersectionObserver(list=>list.forEach(x=>x.isIntersecting&&x.target.classList.add("seen")),{threshold:.15});
-document.querySelectorAll(".stage,section h2,dl div,li").forEach(el=>{el.classList.add("reveal");watcher.observe(el)});
-</script>
-</body>
+    <script>
+      const months =
+        "መስከረም ጥቅምት ኅዳር ታኅሣሥ ጥር የካቲት መጋቢት ሚያዝያ ግንቦት ሰኔ ሐምሌ ነሐሴ ጳጉሜን".split(" ");
+      const days = "እሑድ ሰኞ ማክሰኞ ረቡዕ ሐሙስ ዓርብ ቅዳሜ".split(" ");
+      function tick() {
+        const t = new Date();
+        const n =
+          Math.floor(
+            Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5,
+          ) +
+          2440588 -
+          1724221;
+        const year = Math.floor((4 * n + 1463) / 1461);
+        const doy = n - (365 * (year - 1) + Math.floor(year / 4));
+        day.textContent = days[t.getDay()];
+        num.textContent = (doy % 30) + 1;
+        month.textContent = months[Math.floor(doy / 30)] + " " + year;
+        time.textContent =
+          ((t.getHours() + 17) % 12) +
+          1 +
+          ":" +
+          String(t.getMinutes()).padStart(2, "0") +
+          " ሰዓት";
+      }
+      tick();
+      setInterval(tick, 1000);
+      const scenes = [
+        ["It charges when you do.", "Power is flowing", "#34c759"],
+        ["It taps you on the shoulder.", "Knock knock", "#0a84ff"],
+        ["It knows when time is up.", "Time\u2019s up", "#ff453a"],
+      ];
+      let current = 0;
+      addEventListener(
+        "scroll",
+        () => {
+          const box = story.getBoundingClientRect();
+          const i = Math.max(
+            0,
+            Math.min(
+              2,
+              Math.floor((-box.top / (box.height - innerHeight)) * 3),
+            ),
+          );
+          if (i === current) return;
+          current = i;
+          title.textContent = scenes[i][0];
+          word.textContent = scenes[i][1];
+          notch.style.setProperty("--c", scenes[i][2]);
+          notch.classList.remove("pop");
+          void notch.offsetWidth;
+          notch.classList.add("pop");
+          word.classList.remove("pop-in");
+          void word.offsetWidth;
+          word.classList.add("pop-in");
+        },
+        { passive: true },
+      );
+      const watcher = new IntersectionObserver(
+        (list) =>
+          list.forEach(
+            (x) => x.isIntersecting && x.target.classList.add("seen"),
+          ),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".stage,section h2,dl div,li").forEach((el) => {
+        el.classList.add("reveal");
+        watcher.observe(el);
+      });
+    </script>
+  </body>
 </html>
