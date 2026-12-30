@@ -4,6 +4,20 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Bead for Windows</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2230%22%20height%3D%2230%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23ffc531%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%232fd3b5%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2215%22%20fill%3D%22%23231b42%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2215%22%20width%3D%2210%22%20height%3D%2234%22%20rx%3D%225%22%20fill%3D%22url%28%23g%29%22/%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2229%22%20r%3D%223%22%20fill%3D%22%23ffe296%22/%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.theme ||
+          (matchMedia("(prefers-color-scheme:dark)").matches
+            ? "dark"
+            : "light");
+      } catch (e) {}
+    </script>
     <meta
       name="description"
       content="A quiet panel on the edge of your Windows screen, with an Ethiopian calendar, media controls, timer and clipboard."
@@ -314,13 +328,83 @@
           transition: none !important;
         }
       }
+      .theme {
+        font: inherit;
+        color: inherit;
+        background: var(--fill);
+        border: 0;
+        border-radius: 99px;
+        padding: 7px 16px;
+        cursor: pointer;
+      }
+      .navlinks {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      body,
+      .panel,
+      dl div,
+      .stage {
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #000;
+        --ink: #f5f5f7;
+        --soft: #a1a1a6;
+        --fill: #161618;
+      }
+      [data-theme="dark"] .stage {
+        background: linear-gradient(135deg, #101d3a, #24143d 50%, #3a1a22);
+      }
+      [data-theme="dark"] .panel {
+        background: #ffffff12;
+        border-color: #ffffff22;
+        box-shadow: 0 40px 80px #000a;
+      }
+      [data-theme="dark"] .panel hr,
+      [data-theme="dark"] footer {
+        border-color: #ffffff1f;
+      }
+      [data-theme="dark"] .link {
+        color: #2997ff;
+      }
+      [data-theme="dark"] .device {
+        background: #161618;
+        border: 1px solid #ffffff1a;
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <nav>
-        <a class="brand" href="#"><i></i>Bead</a
-        ><a href="https://github.com/amenadam/bead">GitHub</a>
+        <a class="brand" href="#"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+            width="30"
+            height="30"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                <stop stop-color="#ffc531" />
+                <stop offset="1" stop-color="#2fd3b5" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="15" fill="#231b42" />
+            <rect x="44" y="15" width="10" height="34" rx="5" fill="url(#g)" />
+            <circle cx="23" cy="32" r="10" fill="#fff" />
+            <circle cx="20" cy="29" r="3" fill="#ffe296" /></svg
+          >Bead</a
+        >
+        <div class="navlinks">
+          <a href="https://github.com/amenadam/bead">GitHub</a
+          ><button class="theme" id="theme" type="button"></button>
+        </div>
       </nav>
       <header>
         <h1>Small notch.<br /><span>Big day.</span></h1>
@@ -438,6 +522,18 @@
       }
       tick();
       setInterval(tick, 1000);
+      const root = document.documentElement;
+      const label = () =>
+        (theme.textContent =
+          root.dataset.theme === "dark" ? "Light mode" : "Dark mode");
+      theme.onclick = () => {
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try {
+          localStorage.theme = root.dataset.theme;
+        } catch (e) {}
+        label();
+      };
+      label();
       const scenes = [
         ["It charges when you do.", "Power is flowing", "#34c759"],
         ["It taps you on the shoulder.", "Knock knock", "#0a84ff"],
